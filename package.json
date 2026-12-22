@@ -1,0 +1,54 @@
+{
+  "name": "dsh-pet-garden",
+  "version": "1.0.0",
+  "description": "Four original floating pet companions for the DeepSeek Harness Web UI: click for reactions, drag to move, then hide, summon, or reset them from a small pet garden.",
+  "license": "MIT",
+  "author": "Carnitrix",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "desktop-pet",
+    "pet",
+    "floating-widget"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wxp4001234567-ai/dsh-pet-garden.git"
+  },
+  "homepage": "https://github.com/wxp4001234567-ai/dsh-pet-garden#readme",
+  "bugs": {
+    "url": "https://github.com/wxp4001234567-ai/dsh-pet-garden/issues"
+  },
+  "type": "module",
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  }
+}
